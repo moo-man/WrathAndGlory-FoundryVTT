@@ -81,8 +81,8 @@
       "type": "module",
       "reason" : "Foundational code all Warhammer systems are built upon.",
       "compatibility": {
-        "minimum" : "3.3.4",
-        "verified": "3.3.4"
+        "minimum" : "3.5.3",
+        "verified": "3.5.3"
       }
     }]
   },
