@@ -79,8 +79,8 @@ export class PowerDialog extends AttackDialog {
     }
     if (this.fields.level == "transcendent")
     {
-        this.fields.wrath += 2
-        this.fields.pool += 2
+        this.fields.wrath += Math.max(this.actor.system.advances?.tier, (this.actor.system.advances?.rank || 0)) + 1;
+        this.fields.pool += Math.max(this.actor.system.advances?.tier, (this.actor.system.advances?.rank || 0)) + 1;
     }
     this.tooltips.finish(this, this.data.levels[this.fields.level])
 
@@ -119,6 +119,17 @@ export class PowerDialog extends AttackDialog {
         this.actor.addCondition("transcendent")
       }
       return submitData;
+    }
+
+    async onSubmit(submitData)
+    {
+      await super.onSubmit(submitData);
+      
+      if (this.fields.level == "transcendent")
+      {
+        let report = await this.actor.applyDamage(0, {shock: this.fields.wrath}); 
+        ChatMessage.create({content: `<span data-tooltip-direction='LEFT' data-tooltip='${report.breakdown}'>Received ${report.shock} Shock</span>`, flavor: "Transcendent", speaker: {alias: this.actor.name}});
+      } 
     }
 
   computeInitialFields()

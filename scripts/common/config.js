@@ -495,7 +495,7 @@ WNG.systemEffects = {
                 label : "Transcendent",
                 options : {
                     hideScript : "return !args.power",
-                    activateScript : "return true;",
+                    activateScript : "return true;"
                 }
             }]
         }
