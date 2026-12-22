@@ -1,0 +1,1 @@
+return !["intimidation","leadership","weaponSkill"].includes(args.skill)

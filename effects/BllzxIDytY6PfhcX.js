@@ -1,0 +1,1 @@
+return (game.combat.round >= 2)

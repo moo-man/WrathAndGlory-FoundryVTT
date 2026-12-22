@@ -1,0 +1,1 @@
+WnGTables.rollTable("perils");

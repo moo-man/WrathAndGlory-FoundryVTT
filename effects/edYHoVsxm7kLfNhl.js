@@ -1,0 +1,1 @@
+return !args.context.multi || !["Augmetic Claw", "Interrogation Syringe"].includes(args.weapon?.name);

@@ -370,7 +370,8 @@ WNG.premiumModules = {
     "wng-voa" : "Vow of Absolution",
     "wng-aeldari" : "Aeldari: Inheritance of Embers",
     "wng-daemons" : "Threat Assessment: Daemons & Heretics",
-    "wng-russ" : "Sons of Russ"
+    "wng-russ" : "Sons of Russ",
+    "wng-gilead" : "Adventures in Gilead"
 }
 
 WNG.transferTypes = {
