@@ -1,6 +1,6 @@
 let target = Array.from(game.user.targets)[0];
 let tokenData = target?.document.toObject()
-target = target.actor
+target = target?.actor
 
 if (!target)
 {

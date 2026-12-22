@@ -341,14 +341,24 @@
         </div>
     </div>
 
-    {{#if items.abilitiesAndTalents.length}}
-        <div class="sheet-list">
-            <div class="list-header row-content">
-                <div class="list-name">{{localize "HEADER.ABILITIES"}}</div>
-                <div class="flex large">{{localize "HEADER.DESCRIPTION"}}</div>
-            </div>
+    <div class="sheet-list">
+        <div class="list-header row-content">
+            <div class="list-name">{{localize "HEADER.ABILITIES"}}</div>
+            <div class="flex large">{{localize "HEADER.DESCRIPTION"}}</div>
+        </div>
+        {{#each items.combat as |items s|}}
+            {{#unless (or (eq s "talents") (eq s "uncategorized") (eq items.length 0))}}
             <div class="list-content">
-                {{#each items.abilitiesAndTalents}}
+                <div class="list-row ability-category">
+                    <div class="row-content">
+                        <div class="flex">{{configLookup "abilityTypes" s}}</div>
+                    </div>
+                </div>
+            </div>
+            {{/unless}}
+            {{#if items.length}}
+            <div class="list-content">
+                {{#each items}}
                     {{#if this.system.display}}
                         <div class="list-row" data-id="{{this.id}}" data-uuid="{{this.uuid}}">
                             <div class="row-content">
@@ -372,8 +382,9 @@
                     {{/if}}
                 {{/each}}
             </div>
-        </div>
-    {{/if}}
+            {{/if}}
+        {{/each}}
+    </div>
 
 
 </section>

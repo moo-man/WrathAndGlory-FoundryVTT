@@ -14,7 +14,18 @@ export class StandardActorSheet extends WnGActorSheet {
     }
 
     constructItemLists(context) {
-        context.items.abilitiesAndTalents = context.items.ability.concat(context.items.talent)
+        context.items.combat = {
+            talents: context.items.talent.filter(i => i.system.isActiveMobAbility && i.system.display),
+            uncategorized: context.items.ability.filter(i => !i.system.abilityType && i.system.isActiveMobAbility && i.system.display),
+            battlecry: context.items.ability.filter(i => i.system.abilityType == "battlecry" && i.system.isActiveMobAbility && i.system.display),
+            action: context.items.ability.filter(i => i.system.abilityType == "action" && i.system.isActiveMobAbility && i.system.display),
+            ruin: context.items.ability.filter(i => i.system.abilityType == "ruin" && i.system.isActiveMobAbility && i.system.display),
+            wrath: context.items.ability.filter(i => i.system.abilityType == "wrath" && i.system.isActiveMobAbility && i.system.display),
+            complication: context.items.ability.filter(i => i.system.abilityType == "complication" && i.system.isActiveMobAbility && i.system.display),
+            reaction: context.items.ability.filter(i => i.system.abilityType == "reaction" && i.system.isActiveMobAbility && i.system.display),
+            determination: context.items.ability.filter(i => i.system.abilityType == "determination" && i.system.isActiveMobAbility && i.system.display),
+            annihilation: context.items.ability.filter(i => i.system.abilityType == "annihilation" && i.system.isActiveMobAbility && i.system.display)
+        } 
         context.items.equipped = {
             weapon : context.items.weapon.filter(i => i.equipped).filter(i => i.system.isActiveMobAbility),
             armour : context.items.armour.filter(i => i.equipped).filter(i => i.system.isActiveMobAbility),
@@ -24,7 +35,7 @@ export class StandardActorSheet extends WnGActorSheet {
         this.constructInventory(context)
 
         for (let type in context.items) {
-            if (type != "equipped") {
+            if (type != "equipped" && type != "combat") {
                 context.items[type] = context.items[type].filter(i => i.system.isActiveMobAbility);
             }
         }

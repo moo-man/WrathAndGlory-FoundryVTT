@@ -36,6 +36,15 @@ body.wng-theme {
             }
         }
 
+        .sheet-list {
+            .ability-category {
+                background: var(--color-black);
+                .row-content:hover {
+                    background: var(--color-black);
+                }
+            }
+        }
+
         .ascensions,
         .keywords {
             button {
