@@ -94,13 +94,14 @@ export class DamageRoll {
     if (this.damageData.ed.dice)
     {
       result.edDice = (await new Roll(this.damageData.ed.dice || "0").roll()).total;
+      modifiers.ed.push({value: result.edDice, label: `Dice`}) // Add to modifier for tooltip
       result.ed += result.edDice;
     }
 
     if (this.damageData.ap.dice)
       {
         result.apDice = (await new Roll(this.damageData.ap.dice || "0").roll()).total;
-        result.ap += result.apDice;
+        modifiers.ap.push({value: result.apDice, label: `Dice`})
       }
 
     this.roll = Roll.fromTerms([

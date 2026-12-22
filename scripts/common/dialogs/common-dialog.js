@@ -59,6 +59,7 @@ export class CommonDialog extends RollDialog {
 
         dialogData.context.title = this._constructTitle(dialogData);
         dialogData.data.item = context.item;
+        dialogData.data.scripts = dialogData.data.scripts.concat(context.item?.getScripts("dialog") || []);
         
         return dialogData
     }

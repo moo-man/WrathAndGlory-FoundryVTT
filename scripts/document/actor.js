@@ -179,19 +179,7 @@ export class WrathAndGloryActor extends WarhammerActor {
             power = this.items.get(power) || await fromUuid(power)
         }
 
-        if (game.user.targets.size > 1 && power.system.multiTarget)
-        {
-            return Promise.all(game.user.targets.map(i => {
-                let contextCopy = foundry.utils.deepClone(context);
-                contextCopy.targets = [i];
-                contextCopy.multi = game.user.targets.size;
-                return this._setupTest(PowerDialog, PowerTest, power, contextCopy, options);
-            }))
-        }
-        else 
-        {
-            return this._setupTest(PowerDialog, PowerTest, power, context, options);
-        }
+        return this._setupTest(PowerDialog, PowerTest, power, context, options);
     }
 
     async setupAbilityRoll(ability, context = {}, options) {

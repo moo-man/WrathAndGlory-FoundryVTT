@@ -71,13 +71,19 @@ export class ThreatModel extends StandardWNGActorModel {
 
         img = `<div class="journal-image centered"><img src="${img}" width=300/></div>`
 
+        let threatBreakdown = "";
+        if ([this.bio.threat.first, this.bio.threat.second, this.bio.threat.third, this.bio.threat.fourth, this.bio.threat.fifth].some(i => i))
+        {
+            threatBreakdown = [this.bio.threat.first, this.bio.threat.second, this.bio.threat.third, this.bio.threat.fourth, this.bio.threat.fifth].join(" | ");
+        }
+
         let html = `
         <div class="table-border">
         <table>
         <tbody>
         <tr class="threat-header">
             <td colspan="14">
-                <p>@UUID[${this.parent.uuid}]{${this.parent.name}}</p>
+                <p>@UUID[${this.parent.uuid}]{${foundry.utils.escapeHTML(config.label) || this.parent.name}}</p>
             </td>
         </tr>
         <tr>
@@ -85,7 +91,7 @@ export class ThreatModel extends StandardWNGActorModel {
                 <p>Threat</p>
             </td>
             <td class="threat-value" colspan="4">
-                <p>${this.bio.threat.first} | ${this.bio.threat.second} | ${this.bio.threat.third} | ${this.bio.threat.fourth} | ${this.bio.threat.fifth}</p>
+                <p>${threatBreakdown}
             </td>
             <td class="threat-value" colspan="8">
                 ${this.parent.itemTypes.keyword.map(i => `<a class="keyword">${i.name}</a>`).join(", ")}

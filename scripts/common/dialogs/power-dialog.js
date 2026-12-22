@@ -85,11 +85,11 @@ export class PowerDialog extends AttackDialog {
     this.tooltips.finish(this, this.data.levels[this.fields.level])
 
     this.tooltips.start(this)
-    if (this.context.multi)
+    if (this.targets.length > 1)
     {
-      this.fields.difficulty += (this.context.multi - 1) * 2;
+      this.fields.difficulty += (this.targets.length - 1) * 2;
     }
-    this.tooltips.finish(this, `Multi-Attack (${this.context.multi} Targets)`)
+    this.tooltips.finish(this, `Multi-Target (${this.targets.length} Targets)`)
 
     let power = this.power;
   
@@ -132,7 +132,16 @@ export class PowerDialog extends AttackDialog {
       }
       else if (this.power.system.dn.includes("@") && this.target)
       {
-        this.fields.difficulty = (0, eval)(Roll.replaceFormulaData(this.power.system.dn, this.target.getRollData()))
+        // If the DN is a statistic on the target, get the highest from the targets
+        let highest = this.targets.reduce((max, token) => {
+          let value = (0, eval)(Roll.replaceFormulaData(this.power.system.dn, token.actor?.getRollData() || {}));
+          if (value > max)
+          {
+            return value;
+          }
+          else return max;
+        }, 0)
+        this.fields.difficulty = highest;
       }
       this.tooltips.set("difficulty", this.fields.difficulty, this.power.name + " DN");
     }
