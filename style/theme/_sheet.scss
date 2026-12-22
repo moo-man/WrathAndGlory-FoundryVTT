@@ -197,6 +197,10 @@ body.wng-theme {
             @include links.links;
         }
 
+        .inline-description {
+            @include links.links;
+        }
+
         .editor-section {
             @include editor.editor-text;
             @include links.links;
