@@ -22,6 +22,10 @@
 @mixin minimal-input {
     --input-text-color: var(--color-black);
     background: rgba(0, 0, 0, 0.05);
+    option {
+        background-color: #DDD;
+    }
+
     &:not([type=checkbox],[type=color],[type=range])
     {
         border: 1px solid black;
